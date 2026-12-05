@@ -106,11 +106,11 @@ while True:
   lm=g["legal_moves"]
   left=g.get("clock_left_ms",360000)
   maxpl=g.get("max_plies",400);pl=g.get("plies",0)
-  budget=max(200, min(8000, left / max(40-pl//10, 5)))
+  budget=max(150, min(600, left / max(40-pl//10, 5)))
   start=time.time();stop=start+budget/1000
   TT.clear()
   ch=lm[0]
-  for d in range(2,30):
+  for d in range(2,7):
    ND[0]=0;cur=None;cv=-1e9
    for m in sorted(lm,key=lambda x:(-len(x),-HIST.get((c,tuple([ix(x[i:i+2]) for i in range(0,len(x),2)])),0))):
     p=[ix(m[i:i+2]) for i in range(0,len(m),2)]
